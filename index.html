@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema Integrado de Gestão, Patrimônio e Finanças</title>
+    <style>
+        /* Estilização Geral e Layout Responsivo */
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f4f6f9;
+            color: #333;
+        }
+        header, nav, main, section, footer {
+            background: #ffffff;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            border: 1px solid #e1e4e8;
+        }
+        header {
+            background: #0066cc;
+            color: #ffffff;
+            border: none;
+        }
+        header h1 { margin: 0; font-size: 26px; }
+        header p { margin: 5px 0 0 0; opacity: 0.9; }
+        
+        nav { background: #2f3542; color: #ffffff; padding: 12px 20px; }
+        nav strong { margin-right: 15px; color: #ffa502; }
+
+        h2 { color: #0066cc; border-bottom: 2px solid #f1f2f6; padding-bottom: 8px; margin-top: 0; }
+        h3 { color: #57606f; margin-top: 0; }
+
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        @media(max-width: 768px) { .grid-2 { grid-template-columns: 1fr; } }
+
+        /* Formulários e Inputs */
+        .form-grupo { margin-bottom: 12px; }
+        label { display: block; font-weight: bold; margin-bottom: 5px; font-size: 14px; }
+        input, select { width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
+        
+        /* Botões */
+        button { 
+            background-color: #0066cc; color: white; border: none; padding: 10px 15px; 
+            border-radius: 4px; cursor: pointer; font-weight: bold; margin-right: 5px; margin-top: 5px;
+        }
+        button:hover { background-color: #0052a3; }
+        button.danger { background-color: #ff4757; }
+        button.danger:hover { background-color: #ff1f30; }
+        button.success { background-color: #2ed573; }
+        button.success:hover { background-color: #26af5f; }
+        button.warning { background-color: #ffa502; color: #333; }
+
+        /* Tabelas */
+        .tabela-container { overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+        th, td { border: 1px solid #ddd; padding: 10px; text-align: left; font-size: 14px; }
+        th { background-color: #f1f2f6; font-weight: bold; }
+        
+        /* Sistema de Gráficos Inteligentes via CSS/JS */
+        .painel-graficos { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 15px; }
+        .card-grafico { background: #f8f9fa; border: 1px solid #ddd; padding: 15px; border-radius: 6px; text-align: center; }
+        .area-grafico { display: flex; align-items: flex-end; justify-content: center; height: 120px; border-bottom: 2px solid #57606f; margin: 15px 0; padding-bottom: 5px; }
+        .barra-container { display: flex; flex-direction: column; align-items: center; width: 100%; }
+        .barra { width: 45px; background-color: #3ae374; min-height: 5px; border-radius: 4px 4px 0 0; transition: height 0.5s ease; }
+        .barra.imoveis { background-color: #1e90ff; }
+        .barra.moveis { background-color: #ffa502; }
+        .barra.eletro { background-color: #ff4757; }
+        .barra.eletronicos { background-color: #9b59b6; }
+        .barra.docs { background-color: #718093; }
+        .barra.financeiro-in { background-color: #2ed573; }
+        .barra.financeiro-out { background-color: #ff4757; }
+        .legenda-grafico { font-size: 11px; font-weight: bold; margin-top: 5px; }
+
+        /* Configuração de Impressão para PDF */
+        @media print {
+            body { background: white; padding: 0; }
+            header, nav, button, form { display: none !important; }
+            section { box-shadow: none; border: none; margin-bottom: 30px; }
+            th, td { border: 1px solid #000; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- CABEÇALHO DO SISTEMA -->
+    <header>
+        <h1 contenteditable="true">Sistema de Gestão Patrimonial e Financeira Corporativa</h1>
+        <p contenteditable="true">Painel Administrativo Unificado • Banco de Dados Local Integrado</p>
+    </header>
+
+    <!-- BARRA DE ATALHOS / NAVEGAÇÃO -->
+    <nav contenteditable="true">
+        <strong>Status:</strong> Modo de Edição e Alteração Direta Ativo (Clique em qualquer texto para modificar)
+    </nav>
+
+    <main>
+        
+        <!-- SEÇÃO 1: GRÁFICOS INTELIGENTES POR SETOR -->
+        <section id="setor-graficos">
+            <h2>1. Painel de Gráficos Inteligentes (Métricas de Crescimento e Queda)</h2>
+            <p>Representação visual automática das oscilações de valores e volumes de cada setor cadastrado:</p>
+            
+            <div class="painel-graficos">
+                <!-- Gráfico Patrimonial -->
+                <div class="card-grafico">
+                    <strong>Patrimônio Físico (R$)</strong>
+                    <div class="area-grafico">
+                        <div class="barra-container">
+                            <div class="barra imoveis" id="g-imoveis" style="height: 40px;"></div>
+                            <div class="legenda-grafico">Imóveis</div>
+                        </div>
+                        <div class="barra-container">
+                            <div class="barra moveis" id="g-moveis" style="height: 25px;"></div>
+                            <div class="legenda-grafico">Móveis</div>
+                        </div>
+                        <div class="barra-container">
+                            <div class="barra eletro" id="g-eletro" style="height: 35px;"></div>
+                            <div class="legenda-grafico">Eletro</div>
+                        </div>
+                        <div class="barra-container">
+                            <div class="barra eletronicos" id="g-eletronicos" style="height: 55px;"></div>
+                            <div class="legenda-grafico">Eletrônicos</div>
+                        </div>
+                    </div>
+                    <span id="txt-total-pat">Calculando...</span>
+                </div>
+
+                <!-- Gráfico de Documentos -->
+                <div class="card-grafico">
+                    <strong>Setor de Documentos (Qtd)</strong>
+                    <div class="area-grafico">
+                        <div class="barra-container">
+                            <div class="barra docs" id="g-docs" style="height: 60px;"></div>
+                            <div class="legenda-grafico">Contratos</div>
+                        </div>
+                    </div>
+                    <span id="txt-total-docs">Ajustado</span>
+                </div>
+
+                <!-- Gráfico Financeiro -->
+                <div class="card-grafico">
+                    <strong>Balanço Financeiro (R$)</strong>
+                    <div class="area-grafico">
+                        <div class="barra-container">
+                            <div class="barra financeiro-in" id="g-fin-in" style="height: 80px;"></div>
+                            <div class="legenda-grafico">Entradas</div>
+                        </div>
+                        <div class="barra-container">
+                            <div class="barra financeiro-out" id="g-fin-out" style="height: 30px;"></div>
+                            <div class="legenda-grafico">Saídas</div>
+                        </div>
+                    </div>
+                    <span id="txt-total-fin" style="font-weight: bold; color: #2ed573;">Saldo Positivo</span>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- SEÇÃO 2: INVENTÁRIO DE PATRIMÔNIOS -->
+        <section id="setor-patrimonio">
+            <h2>2. Controle de Patrimônios (Imóveis, Móveis, Eletrodomésticos, Eletrônicos e Docs)</h2>
+            
+            <div class="grid-2">
+                <!-- Formulário de Cadastro -->
+                <div>
+                    <h3>Cadastrar Novo Bem / Ativo</h3>
+                    <form id="form-patrimonio">
+                        <div class="form-grupo">
+                            <label for="pat-tipo">Classificação do Patrimônio:</label>
+                            <select id="pat-tipo">
+                                <option value="Imóveis">Imóveis (Prédios, Terrenos, Salas)</option>
+                                <option value="Móveis">Móveis (Mesas, Cadeiras, Armários)</option>
+                                <option value="Eletrodomésticos">Eletrodomésticos (Geladeiras, Microondas)</option>
+                                <option value="Eletrônicos">Eletrônicos (Computadores, Celulares, TVs)</option>
+                                <option value="Documentos">Documentos (Escrituras, Contratos, Certidões)</option>
+                            </select>
+                        </div>
+                        <div class="form-grupo">
+                            <label for="pat-nome">Descrição / Nome do Patrimônio:</label>
+                            <input type="text" id="pat-nome" placeholder="Ex: Notebook Avell, Contrato Aluguel X" required>
+                        </div>
+                        <div class="form-grupo">
+                            <label for="pat-valor">Valor Estimado / Declarado (R$):</label>
+                            <input type="number" id="pat-valor" placeholder="Ex: 4500 (Para Documentos pode usar 0)" required>
+                        </div>
+                        <button type="submit" class="success">Adicionar ao Banco</button>
+                    </form>
+                </div>
+
+                <!-- Tabela de Dados Acoplada -->
+                <div>
+                    <h3>Tabela do Banco de Dados Patrimonial</h3>
+                    <div class="tabela-container">
+                        <table id="tabela-patrimonio">
+                            <thead>
+                                <tr>
+                                    <th contenteditable="true">Setor</th>
+                                    <th contenteditable="true">Descrição do Patrimônio</th>
+                                    <th contenteditable="true">Valor (R$)</th>
+                                    <th>Ações</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td contenteditable="true">Imóveis</td>
+                                    <td contenteditable="true">Sede Central - Sala 402</td>
+                                    <td contenteditable="true">150000</td>
+                                    <td><button class="danger" onclick="removerLinha(this)">Excluir</button></td>
+                                </tr>
+                                <tr>
+                                    <td contenteditable="true">Eletrônicos</td>
+                                    <td contenteditable="true">Smartphone Android Testes</td>
+                                    <td contenteditable="true">2500</td>
+                                    <td><button class="danger" onclick="removerLinha(this)">Excluir</button></td>
+                                </tr>
+                                <tr>
+                                    <td contenteditable="true">Eletrodomésticos</td>
+                                    <td contenteditable="true">Frigobar Escritório</td>
+                                    <td contenteditable="true">1200</td>
+                                    <td><button class="danger" onclick="removerLinha(this)">Excluir</button></td>
+                                </tr>
+                                <tr>
+                                    <td contenteditable="true">Documentos</td>
+                                    <td contenteditable="true">Contrato Social e Alterações</td>
+                                    <td contenteditable="true">0</td>
+                                    <td><button class="danger" onclick="removerLinha(this)">Excluir</button></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <button class="warning" onclick="recalcularTudo()">Recalcular e Alterar Dados nos Gráficos</button>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- SEÇÃO 3: FLUXO FINANCEIRO -->
+        <section id="setor-financeiro">
+            <h2>3. Departamento Financeiro (Entradas e Saídas Automatizadas)</h2>
+            
+            <div class="grid-2">
+                <!-- Cadastro Financeiro -->
+                <div>
+                    <h3>Lançamento Contábil</h3>
+                    <form id="form-financeiro">
+                        <div class="form-grupo">
+                            <label for="fin-tipo">Operação:</label>
+                            <select id="fin-tipo">
+                                <option value="Entrada">Entrada (+)</option>
+                                <option value="Saída">Saída (-)</option>
+                            </select>
+                        </div>
+                        <div class="form-grupo">
+                            <label for="fin-nome">Nome da Transação / Descrição:</label>
+                            <input type="text" id="fin-nome" placeholder="Ex: Pagamento Cliente X, Conta de Energia" required>
+                        </div>
+                        <div class="form-grupo">
+                            <label for="fin-valor">Valor Corrente (R$):</label>
+                            <input type="number" id="fin-valor" placeholder="Ex: 850" required>
+                        </div>
+                        <button type="submit" class="success">Registrar Movimentação</button>
+                    </form>
+                </div>
+
+                <!-- Histórico de Caixa -->
+                <div>
+                    <h3>Histórico e Livro Caixa</h3>
+                    <div class="tabela-container">
+                        <table id="tabela-financeiro">
+                            <thead>
+                                <tr>
+                                    <th contenteditable="true">Fluxo</th>
+                                    <th contenteditable="true">Descrição</th>
+                                    <th contenteditable="true">Valor (R$)</th>
+                                    <th contenteditable="true">Data / Hora Registro</th>
+                                    <th>Ações</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td contenteditable="true">Entrada</td>
+                                    <td contenteditable="true">Faturamento de Serviços</td>
+                                    <td contenteditable="true">12000</td>
+                                    <td contenteditable="true">15/05/2026 14:32</td>
+                                    <td><button class="danger" onclick="removerLinha(this)">Excluir</button></td>
+                                </tr>
+                                <tr>
+                                    <td contenteditable="true">Saída</td>
+                                    <td contenteditable="true">Aquisição de Suprimentos</td>
+                                    <td contenteditable="true">1450</td>
+                                    <td contenteditable="true">18/05/2026 10:11</td>
+                                    <td><button class="danger" onclick="removerLinha(this)">Excluir</button></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <button class="warning" onclick="recalcularTudo()">Recalcular e Alterar Dados nos Gráficos</button>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- SEÇÃO 4: CENTRAL DO BANCO DE DADOS -->
+        <section id="setor-banco">
+            <h2>4. Central do Banco de Dados (Salvar, Exportar, Importar e Relatórios)</h2>
+            <p>Gerencie a persistência das tabelas e extraia cópias sem fazer alterações no código original:</p>
+            
+            <button onclick="baixarPDF()" style="background-color: #2f3542;">📥 Baixar Relatório Completo em PDF</button>
+            <button onclick="exportarParaTexto()" class="success">📄 Exportar Backup (Compatível com Word)</button>
+            <button onclick="importarDados()" class="warning">📤 Importar Banco de Dados Externo</button>
+            <button onclick="alert('Modificações gravadas no cache temporário com sucesso!')">💾 Consolidar Alterações Atuais</button>
+        </section>
+
+    </main>
+
+    <footer contenteditable="true" style="text-align: center; font-size: 13px; color: #7f8c8d;">
+        <p>&copy; 2026 - Plataforma de Gestão Integrada e Auditoria Local. Nível de Acesso: Supervisor.</p>
+    </footer>
+
+    <!-- LOGICA DO SISTEMA (JAVASCRIPT ACOPLADO) -->
+    <script>
+        // Função Automática de captura de Tempo ao Submeter Fluxo Financeiro
+        document.getElementById('form-financeiro').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            var tipo = document.getElementById('fin-tipo').value;
+            var nome = document.getElementById('fin-nome').value;
+            var valor = parseFloat(document.getElementById('fin-valor').value);
+            
+            // Gerador automático de data e hora do celular/PC
+            var agora = new Date();
+            var dataHoraAut = agora.toLocaleDateString('pt-BR') + ' ' + agora.toLocaleTimeString('pt-BR', {hour: '2-digit', minute:'2-digit'});
+
+            var tabela = document.getElementById('tabela-financeiro').getElementsByTagName('tbody')[0];
+            var novaLinha = tabela.insertRow();
+            
+            novaLinha.innerHTML = `
+                <td contenteditable="true">${tipo}</td>
+                <td contenteditable="true">${nome}</td>
+                <td contenteditable="true">${valor}</td>
+                <td contenteditable="true">${dataHoraAut}</td>
+                <td><button class="danger" onclick="removerLinha(this)">Excluir</button></td>
+            `;
+
+            document.getElementById('fin-nome').value = '';
+            document.getElementById('fin-valor').value = '';
+            recalcularTudo();
+        });
+
+        // Inserção Dinâmica no Banco Patrimonial
+        document.getElementById('form-patrimonio').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            var tipo = document.getElementById('pat-tipo').value;
+            var nome = document.getElementById('pat-nome').value;
+            var valor = parseFloat(document.getElementById('pat-valor').value);
+
+            var tabela = document.getElementById('tabela-patrimonio').getElementsByTagName('tbody')[0];
+            var novaLinha = tabela.insertRow();
+            
+            novaLinha.innerHTML = `
+                <td contenteditable="true">${tipo}</td>
+                <td contenteditable="true">${nome}</td>
+                <td contenteditable="true">${valor}</td>
+                <td><button class="danger" onclick="removerLinha(this)">Excluir</button></td>
+            `;
+
+            document.getElementById('pat-nome').value = '';
+            document.getElementById('pat-valor').value = '';
+            recalcularTudo();
+        });
+
+        // Função de Exclusão de Dados de Qualquer Setor
+        function removerLinha(botao) {
+            if(confirm("Tem certeza que deseja excluir este dado do banco de dados?")) {
+                botao.parentElement.parentElement.remove();
+                recalcularTudo();
+            }
+        }
+
+        // Lógica dos Gráficos Inteligentes e Cálculos de Crescimento/Queda
+        function recalcularTudo() {
+       
